@@ -191,8 +191,6 @@ for d in os.scandir('.'):
         templs.append(k)
 
 
-print(questions)
-
 html = createhtml(templs, questions)
 
 with open('pages/index.html', 'w') as f:

@@ -1,5 +1,5 @@
-#- Name: Counting DNA Nucleotides
-#- URL: https://rosalind.info/problems/dna/
+#- Name: Translating RNA into Protein
+#- URL: https://rosalind.info/problems/prot/
 
 ## Find the <a href=https://rosalind.info/glossary/rna-codon-table/>Codon Table</a> here
 
