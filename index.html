@@ -1,0 +1,359 @@
+
+<html>
+    <!-- f5ArHjxRBisAJv7u2tOVb4qHO/Ns+3b5U09PWwh8IpE= -->
+    <head>
+        <title>File Docs and stuff</title>
+        <style>
+* {
+    box-sizing: border-box;
+}
+
+.foo {
+    font-size: 1.1em;
+    margin: 10px;
+}
+
+.solution article {
+    height: 0px;
+    transition: height 0.3s ease;
+    overflow-y: hidden;
+}
+
+.solution .header {
+    font-size: 1.2em;
+    padding: 0.5em;
+    background: aliceblue;
+}
+
+.solution .separator {
+    transition: max-width 0.3s ease;
+    border-bottom: 3px seagreen solid;
+    max-width: 0%;
+}
+
+.shown .separator {
+    max-width: 100%;
+}
+
+.solution {
+    border: 3px solid goldenrod;
+    margin-bottom: 3px;
+    border-radius: 10px;
+    padding: 0.1em;
+}
+
+.solution header {
+    font-size: 1.6em;
+    padding: 0.1em;
+    text-align: center;
+}
+
+.comments-header {
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.comments {
+    padding: 10px;
+}
+
+.solution article > * {
+    padding-inline: 10px;
+}
+
+pre {
+    font-size: 1.2em;
+    margin: 0px;
+}
+
+.code {
+    padding: 20px;
+}
+        </style>
+        <script>
+
+        function fold(e) {
+            const bottom = e.querySelector('article')
+
+            if(e.classList.contains('shown')) {
+                e.classList.remove('shown')
+                bottom.style.height = '0px';
+            }
+            else {
+                e.classList.add('shown')
+                console.log(e.clientHeight, e.scrollHeight)
+                bottom.style.height = bottom.scrollHeight + 'px'
+                e.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                })
+            }
+        }
+
+        window.onload = () => {
+    document.querySelectorAll('.solution').forEach((e) => {
+        e.addEventListener('click', (f) => {
+
+            if(!f.target.classList.contains('header'))
+                return;
+
+            fold(e)
+        })
+    })
+}
+        </script>
+    </head>
+    <body>
+    <h1>Source Listings: </h1>
+    <h2>Questions</h2>
+    <a class=foo href='javascript:fold(document.getElementById("p8.py"))'>In p8.py</a>
+<br>
+    <h2>Solutions</h2>
+<div class=solution id=p2.py>
+<div class='header'>p2.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/rna/>Transcribing DNA into RNA</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Dude just replace T with U in the sequence
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def transcribe(seq : str):
+    return seq.replace('T', 'U')
+</pre></div>
+</article></div>
+<div class=solution id=p5.py>
+<div class='header'>p5.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/gc/>Computing GC Content</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Also input is in a weird ahh format<br>
+Just sum the C and G counts divide by the length done
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def percentage(seq):
+    return 100 * sum([k == 'C' or k == 'G' for k in seq]) / len(seq)
+</pre></div>
+</article></div>
+<div class=solution id=p8.py>
+<div class='header'>p8.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/prot/>Translating RNA into Protein</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Find the <a href=https://rosalind.info/glossary/rna-codon-table/>Codon Table</a> here
+    </section>
+    
+        <div class='comments-header'>Question: </div>
+        <section class='comments'>
+    How is it that the RNA codon table is not a one-to-one mapping?<br>
+That would mean there is no way to go back to the orignal string at all?<br>
+Also there are 'Stop' entries which effectively go to a ''
+        </section>
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def protein_stringify(seq):
+    protein = ''
+    for k in range(0, len(seq), 3):
+        protein += codons[seq[k:k+3]]
+    return protein
+</pre></div>
+</article></div>
+<div class=solution id=p1.py>
+<div class='header'>p1.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/dna/>Counting DNA Nucleotides</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Dude this is just counting what happens how many times
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def count_nucleotides(seq : str):
+    counts = {}
+
+    for k in seq:
+        if k in counts:
+            counts[k] += 1
+        else:
+            counts[k] = 1
+
+    return counts
+</pre></div>
+</article></div>
+<div class=solution id=p6.py>
+<div class='header'>p6.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/hamm/>Counting Point Mutations</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Aparently just need to compare when the dudes are different?<br>
+we issue an <b>assert</b> here just to ensure the string lengths are equal.
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def hamming_dist(a, b):
+    assert len(a) == len(b)
+    return sum(x != y for x, y in  zip(a, b))
+</pre></div>
+</article></div>
+<div class=solution id=p9.py>
+<div class='header'>p9.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/subs/>Finding a Motif in DNA</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Just use the find function to find every time the motif happened lol
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def find_motif(seq, sub):
+    locations = []
+    indx = -1
+    while indx < len(seq):
+        indx = seq.find(sub, indx + 1)
+        if indx < 0:
+            break
+        locations.append(indx + 1)
+    return locations
+</pre></div>
+</article></div>
+<div class=solution id=p3.py>
+<div class='header'>p3.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/revc/>Complementing a Strand of DNA</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Reverse the whole sequence and then swap the letters with their complements<br>
+A and T are complements of each other<br>
+C and G are complements of each other
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def complementing(seq : str):
+    return ''.join([comp[k] for k in seq[::-1]])
+</pre></div>
+</article></div>
+<div class=solution id=p4.py>
+<div class='header'>p4.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/fib/>Rabbits and Recurrence Relations</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+for the case where k = 1<br>
+newborn      1 0 1 1 2 3 5<br>
+reproductive 0 1 1 2 3 5 8<br>
+for the case where k > 1<br>
+newborn      1 0 k k   k(k+1) k(2k+1)        k(k(k+1)+2k+1) ...<br>
+reproductive 0 1 1 k+1 2k+1   k(k + 1)+2k+1  ...
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def count_rabbits(n, k):
+    rep = 0
+    non = 1
+    for i in range(n):
+        j = non
+        non = rep * k
+        rep += j
+    return rep
+
+def count_rabbits_rec(n, k):
+    if n == 1:
+        return 1
+    if n == 2:
+        return 1
+    a = count_rabbi(n - 1, k)
+    b = count_rabbi(n - 2, k)
+    return b * k + a
+</pre></div>
+</article></div>
+<div class=solution id=p7.py>
+<div class='header'>p7.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/iprb/>Mendel's First Law</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+What the hell is this??<br>
+Ok but dude look, we select 2 dudes independently.<br>
+Took help from sister to understand the thing about zenos and stuff biology department,<br>
+<br>
+Say,<br>
+all dominant : A  mixed : B  all recesive : C<br>
+<br>
+random variable X, Y : AA AB AC BA BB BC CA CB CC<br>
+probability: P(X) * P(Y | X) some sort of weird woodoo SRSWOR<br>
+<br>
+Also we know<br>
+P(D | T) * P(T) = P(D ^ T)<br>
+<br>
+So now to calculate the chance of a cross yeilding a Dom Dom we do a cartisian products among the dudes and find how many are cookin,
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def prob_in_population(k, l, m):
+    counts = {'AA': k, 'Aa': l, 'aa': m }
+    zenos = counts.keys()
+
+    def get_prob(x, y):
+        N = k + l + m
+        p1 = counts[x] / N
+
+        N -= 1
+        if x == y:
+            p2 = (counts[y] - 1) / N
+        else:
+            p2 = counts[y] / N
+
+        return p1 * p2
+
+
+    combs_for_randomvar = [get_prob(x, y) * prob_of_dom_in_cross(x, y)
+                           for x in zenos for y in zenos]
+    
+    return sum(combs_for_randomvar)
+
+def prob_of_dom_in_cross(a, b):
+    cross = [x+y for x in a for y in b]
+    doms = sum(['A' in a for a in cross])
+    return doms / len(cross)
+</pre></div>
+</article></div>
+<div class=solution id=p10.py>
+<div class='header'>p10.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/cons/>Consensus and Profile</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+We will do the same shit that we used to do in the biginning of our life.
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def consensus_string(dna):
+    limit = min([len(x) for x in dna])
+
+    seq = np.array([ list(x[:limit]) for x in dna ]).T
+    enm = np.array(['A', 'C', 'G', 'T'])
+
+    foo = []
+    for x in seq:
+        foo.append( [ sum(x == 'A'), sum(x == 'C'), sum(x == 'G'), sum(x == 'T') ] )
+
+    bar = np.array(foo)
+    return bar.T, ''.join(enm[ bar.argmax(axis=1) ]) 
+</pre></div>
+</article></div>
+    </body>
+</html>
