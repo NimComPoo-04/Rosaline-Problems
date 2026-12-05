@@ -11,8 +11,18 @@ from importlib import import_module
 # FIXME: this piece of shit here is more fragile than a antique glass cup, don't be surprised if it breaks.
 
 #TODO: consider coloring the damn sources
-def templatize(filename, metas, comments, functions):
-    return f'''<div class=solution>
+def templatize(filename, metas, comments, functions, qq):
+
+    if len(qq) > 0:
+        question = f'''
+        <div class='comments-header'>Question: </div>
+        <section class='comments'>
+    {'<br>\n'.join(qq)}
+        </section>'''
+    else:
+        question = ''
+
+    return f'''<div class=solution id={filename}>
 <div class='header'>{filename}</div>
 <article>
 <div class='separator'></div>
@@ -21,20 +31,25 @@ def templatize(filename, metas, comments, functions):
     <section class='comments'>
 {'<br>\n'.join(comments)}
     </section>
+    {question}
     <div class='comments-header'>Relevant Source: </div>
     <div class='code'><pre>{'\n'.join([src for fn, src in functions.items()])}</pre></div>
 </article></div>'''
 
-def createhtml(temps):
+def createhtml(temps, questions):
     return f'''
 <html>
     <!-- {base64.b64encode(random.randbytes(32)).decode()} -->
     <head>
         <title>File Docs and stuff</title>
         <style>
-
 * {{
     box-sizing: border-box;
+}}
+
+.foo {{
+    font-size: 1.1em;
+    margin: 10px;
 }}
 
 .solution article {{
@@ -95,13 +110,8 @@ pre {{
 }}
         </style>
         <script>
-        window.onload = () => {{
-    document.querySelectorAll('.solution').forEach((e) => {{
-        e.addEventListener('click', (f) => {{
 
-            if(!f.target.classList.contains('header'))
-                return;
-
+        function fold(e) {{
             const bottom = e.querySelector('article')
 
             if(e.classList.contains('shown')) {{
@@ -112,7 +122,21 @@ pre {{
                 e.classList.add('shown')
                 console.log(e.clientHeight, e.scrollHeight)
                 bottom.style.height = bottom.scrollHeight + 'px'
+                e.scrollIntoView({{
+                    behavior: "smooth",
+                    block: "start"
+                }})
             }}
+        }}
+
+        window.onload = () => {{
+    document.querySelectorAll('.solution').forEach((e) => {{
+        e.addEventListener('click', (f) => {{
+
+            if(!f.target.classList.contains('header'))
+                return;
+
+            fold(e)
         }})
     }})
 }}
@@ -120,12 +144,17 @@ pre {{
     </head>
     <body>
     <h1>Source Listings: </h1>
+    <h2>Questions</h2>
+    {'\n'.join([f'<a class=foo href=\'javascript:fold(document.getElementById("{k}"))\'>In {k}</a>' for k, v in questions.items() if len(v) > 0])}
+<br>
+    <h2>Solutions</h2>
 {'\n'.join([k for k in temps])}
     </body>
 </html>
 '''
 
 templs = []
+questions = {}
 
 for d in os.scandir('.'):
 
@@ -144,6 +173,7 @@ for d in os.scandir('.'):
         functions = dict([(fn.__name__, inspect.getsource(fn)) for fn in objs if inspect.isfunction(fn)])
 
         comments = []
+        qq = []
         #functions = {}
         metas = {}
         for l in lines:
@@ -152,14 +182,18 @@ for d in os.scandir('.'):
             elif l.find('#-') == 0:
                 key, value = l[2:].split(':', maxsplit=1)
                 metas[key.strip().lower()] = value.strip()
-            #elif l.find('def') >= 0:
-            #    fn = l.strip().split('(')[0].replace('def', '').strip()
-            #    functions[fn] = inspect.getsource(mod.__dict__[fn])
+            elif l.find('#?') >= 0:
+                qq.append(l[2:].strip())
 
-        k = templatize(d.name, metas, comments, functions)
+        questions[d.name] = qq
+
+        k = templatize(d.name, metas, comments, functions, qq)
         templs.append(k)
 
-html = createhtml(templs)
+
+print(questions)
+
+html = createhtml(templs, questions)
 
 with open('pages/index.html', 'w') as f:
     f.write(html)
