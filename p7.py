@@ -22,7 +22,6 @@ def prob_of_dom_in_cross(a, b):
     return doms / len(cross)
 
 def prob_in_population(k, l, m):
-
     counts = {'AA': k, 'Aa': l, 'aa': m }
     zenos = counts.keys()
 

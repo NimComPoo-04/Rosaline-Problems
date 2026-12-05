@@ -140,8 +140,11 @@ for d in os.scandir('.'):
 
         mod = import_module(d.name.split('.')[0])
 
+        objs = [getattr(mod, x) for x in dir(mod)]
+        functions = dict([(fn.__name__, inspect.getsource(fn)) for fn in objs if inspect.isfunction(fn)])
+
         comments = []
-        functions = {}
+        #functions = {}
         metas = {}
         for l in lines:
             if l.find('##') == 0:
@@ -149,9 +152,9 @@ for d in os.scandir('.'):
             elif l.find('#-') == 0:
                 key, value = l[2:].split(':', maxsplit=1)
                 metas[key.strip().lower()] = value.strip()
-            elif l.find('def') >= 0:
-                fn = l.strip().split('(')[0].replace('def', '').strip()
-                functions[fn] = inspect.getsource(mod.__dict__[fn])
+            #elif l.find('def') >= 0:
+            #    fn = l.strip().split('(')[0].replace('def', '').strip()
+            #    functions[fn] = inspect.getsource(mod.__dict__[fn])
 
         k = templatize(d.name, metas, comments, functions)
         templs.append(k)
