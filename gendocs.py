@@ -158,6 +158,5 @@ for d in os.scandir('.'):
 
 html = createhtml(templs)
 
-with open('index.html', 'w') as f:
+with open('pages/index.html', 'w') as f:
     f.write(html)
-
