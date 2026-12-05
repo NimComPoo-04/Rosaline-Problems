@@ -39,8 +39,10 @@ def prob_in_population(k, l, m):
 
 
     combs_for_randomvar = [get_prob(x, y) * prob_of_dom_in_cross(x, y) for x in zenos for y in zenos]
+    
+    return sum(combs_for_randomvar)
 
-    print(sum(combs_for_randomvar))
 
-
-prob_in_population(2, 2, 2)
+if __name__ == '__main__':
+    k, l, m = [int(k) for k in input().split()]
+    print(prob_in_population(k, l, m))
