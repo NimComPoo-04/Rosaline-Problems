@@ -170,7 +170,7 @@ for d in os.scandir('.'):
         mod = import_module(d.name.split('.')[0])
 
         objs = [getattr(mod, x) for x in dir(mod)]
-        functions = dict([(fn.__name__, inspect.getsource(fn)) for fn in objs if inspect.isfunction(fn)])
+        functions = dict([(fn.__name__, inspect.getsource(fn)) for fn in objs if inspect.isfunction(fn) or inspect.isclass(fn)])
 
         comments = []
         qq = []
