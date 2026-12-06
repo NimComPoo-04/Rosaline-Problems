@@ -1,6 +1,6 @@
 
 <html>
-    <!-- ZWECbd9vd+JLM0cNHz5kEN7jgjjUVGJ6NQq3xQYnxjs= -->
+    <!-- g8M7rgt035OKLkdkZFWj9sluf/itqMw+oZOvfRO8E2M= -->
     <head>
         <title>File Docs and stuff</title>
         <style>
@@ -109,6 +109,75 @@ pre {
     <a class=foo href='javascript:fold(document.getElementById("p8.py"))'>In p8.py</a>
 <br>
     <h2>Solutions</h2>
+<div class=solution id=p11.py>
+<div class='header'>p11.py</div>
+<article>
+<div class='separator'></div>
+    <header><a href=https://rosalind.info/problems/fibd/>Mortal Fibonacci Rabbits</a></header>
+    <div class='comments-header'>Comments: </div>
+    <section class='comments'>
+Each turn each rabbit gives birth to another guy<br>
+After (m) months these folks die off<br>
+<br>
+Easiest solution is to simulate the dude, to find a list of numbers then use those numbers to find a reccurance relation<br>
+<br>
+Here is an example series m = 3: 1 1 2 2 3 4 5 7 9 12 16 21 ...<br>
+<br>
+Took way too much time, but here is what I figured out using the Sim<br>
+<i>Fn = Fn-m + Fn-m+1 if n > m else Fn-1 + Fn-2</i>
+    </section>
+    
+    <div class='comments-header'>Relevant Source: </div>
+    <div class='code'><pre>def F(n, m):
+    if n <= 0:
+        return 0
+    if n == 1:
+        return 1
+    if n <= m:
+        return F(n - 1, m) + F(n - 2, m)
+    return F(n - m, m) + F(n - m + 1, m)
+
+class Rabbit:
+
+    ''' The target is to simulate the actual process to find a pattern'''
+
+    def __init__(self, months):
+        self.months = months
+        self.lifetime = months
+        self.reproductive = False
+
+    def step(self):
+        self.lifetime -=1
+        if self.reproductive:
+            return [ Rabbit(self.months) ]
+        else:
+            self.reproductive = True
+            return [ ]
+
+    def isalive(self):
+        if self.lifetime <= 0:
+            return False
+        else:
+            return True
+
+def simulate(rabbits):
+
+    # simulate for the next generation
+    newgen = sum([ r.step() for r in rabbits ], start=[])
+
+    # prune all the dead guys
+    rabbits = newgen + [x for x in rabbits if x.isalive()]
+
+    return rabbits
+
+def simulate_multi_step(n, m):
+    population = [ Rabbit(m) ]
+    for x in range(n - 1):
+        print(len(population))
+        population = simulate(population)
+    return len(population)
+</pre></div>
+</article></div>
 <div class=solution id=p2.py>
 <div class='header'>p2.py</div>
 <article>
